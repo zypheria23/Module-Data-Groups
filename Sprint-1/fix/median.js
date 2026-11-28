@@ -6,37 +6,32 @@
 // or 'list' has mixed values (the function is expected to sort only numbers).
 
 function calculateMedian(list) {
-  // checks if the input is an array is not empty first
+  // checks if the input is a valid array and is not empty
   if (!Array.isArray(list)) {
     return null;
   }
 
-  // checks if all array elements are valid numbers or strings
-  // const isNumeric = list.every(Number.isFinite);
-  // const isString = list.every((item) => typeof item === "string");
-  if (
-    !list.every((item) => Number.isFinite(item) || typeof item === "string")
-  ) {
-    return undefined;
+  // retain only array elements that are numbers
+  const isNumeric = list.filter((item) => typeof item === "number");
+  if (isNumeric.length === 0) {
+    return null;
   }
 
-  const newList = list.slice();
-  const middleIndex = Math.floor(newList.length / 2);
+  // declare a new variable that will sort the array in ascending order (from small to highest)
+  const sortedNums = [...isNumeric].sort((a, b) => a - b);
 
-  // for purely numeric arrays
-  if (newList.every(Number.isFinite)) {
-    newList.sort((a, b) => a - b); // sort the array first in ascending order (from small to highest)
+  // declare a new variable that will compute for the midway item or value of the array
+  const middleIndex = Math.floor(sortedNums.length / 2);
 
-    if (newList.length % 2 === 0) {
-      return (newList[middleIndex - 1] + newList[middleIndex]) / 2;
-    }
-
-    return newList[middleIndex];
+  // for odd numbered arrays, simply compute for the middleIndex to get the median
+  if (sortedNums.length % 2 !== 0) {
+    return sortedNums[middleIndex];
   }
 
-  // For string or mixed arrays
-  newList.sort();
-  return newList[middleIndex];
+  // for even numbered arrays, obtain the average of the 2 middle numbers to get the median
+  else {
+    return (sortedNums[middleIndex - 1] + sortedNums[middleIndex]) / 2;
+  }
 }
 
 module.exports = calculateMedian;
