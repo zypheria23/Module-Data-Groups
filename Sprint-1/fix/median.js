@@ -7,8 +7,8 @@
 
 function calculateMedian(list) {
   // checks if the input is an array is not empty first
-  if (!Array.isArray(list) || list.length === 0) {
-    return undefined;
+  if (!Array.isArray(list)) {
+    return null;
   }
 
   // checks if all array elements are valid numbers or strings
@@ -23,30 +23,20 @@ function calculateMedian(list) {
   const newList = list.slice();
   const middleIndex = Math.floor(newList.length / 2);
 
-  // for numeric arrays
-  if (isNumeric) {
+  // for purely numeric arrays
+  if (newList.every(Number.isFinite)) {
     newList.sort((a, b) => a - b); // sort the array first in ascending order (from small to highest)
 
     if (newList.length % 2 === 0) {
-      const leftMiddle = newList[middleIndex - 1];
-      const rightMiddle = newList[middleIndex];
-      return (leftMiddle + rightMiddle) / 2;
-    } else {
-      return newList[middleIndex];
+      return (newList[middleIndex - 1] + newList[middleIndex]) / 2;
     }
-  }
-
-  // For non-numeric or string arrays
-  else if (isString) {
-    newList.sort();
 
     return newList[middleIndex];
   }
 
-  // For invalid or mixed data types
-  else {
-    return undefined;
-  }
+  // For string or mixed arrays
+  newList.sort();
+  return newList[middleIndex];
 }
 
 module.exports = calculateMedian;
