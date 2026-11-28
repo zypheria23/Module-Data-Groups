@@ -1,6 +1,8 @@
 // Fix this implementation
 // Start by running the tests for this function
 // If you're in the Sprint-1 directory, you can run `npm test -- fix` to run the tests in the fix directory
+//    A: npm test results showed that the current code to calculate the median of the 'list' array only passed 6 out of the 24 test scenarios constructed in the file median.test.js.
+//    There is a need to revise the code to ensure that the function correctly calculates the median by passing all 24 test scenarios.
 
 // Hint: Please consider scenarios when 'list' doesn't have numbers (the function is expected to return null)
 // or 'list' has mixed values (the function is expected to sort only numbers).
