@@ -6,16 +6,20 @@
 // or 'list' has mixed values (the function is expected to sort only numbers).
 
 function calculateMedian(list) {
-  if (list.length === 0) {
-    // checks if the array is empty first
+  // checks if the array is empty first
+  if (!Array.isArray(list) || list.length === 0) {
     return undefined;
   }
 
-  const newList = list.slice().sort((a, b) => a - b); // sort the array first in ascending order (from small to highest)
+  // checks data type of array elements
+  const isNumeric = list.every(Number.isFinite);
+  const isString = list.every((item) => typeof item === "string");
 
   // for numeric arrays
+  const newList = list.slice().sort((a, b) => a - b); // sort the array first in ascending order (from small to highest)
 
   const middleIndex = Math.floor(newList.length / 2);
+
   if (newList.length % 2 === 0) {
     const leftMiddle = newList[middleIndex - 1];
     const rightMiddle = newList[middleIndex];
