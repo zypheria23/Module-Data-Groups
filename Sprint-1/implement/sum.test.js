@@ -34,6 +34,9 @@ test("given an array containing negative numbers, returns correct total sum", ()
 // Given an array with decimal/float numbers
 // When passed to the sum function
 // Then it should return the correct total sum
+test("given an array with decimal/float numbers, returns correct total sum", () => {
+  expect(sum([3.35, 0.15])).toBe(3.5);
+});
 
 // Given an array containing non-number values
 // When passed to the sum function
