@@ -41,6 +41,9 @@ test("given an array with decimal/float numbers, returns correct total sum", () 
 // Given an array containing non-number values
 // When passed to the sum function
 // Then it should ignore the non-numerical values and return the sum of the numerical elements
+test("given an array containing non-number values, returns the sum of the numerical elements and ignore the non-numerical values", () => {
+  expect(sum([-3, "genie", 2, "carpet"])).toBe(-1);
+});
 
 // Given an array with only non-number values
 // When passed to the sum function
