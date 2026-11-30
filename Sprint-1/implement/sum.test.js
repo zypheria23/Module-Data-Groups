@@ -27,6 +27,9 @@ test("given an array with just one number, returns that number", () => {
 // Given an array containing negative numbers
 // When passed to the sum function
 // Then it should still return the correct total sum
+test("given an array containing negative numbers, returns correct total sum", () => {
+  expect(sum([-3, -2])).toBe(-5);
+});
 
 // Given an array with decimal/float numbers
 // When passed to the sum function
