@@ -48,3 +48,6 @@ test("given an array containing non-number values, returns the sum of the numeri
 // Given an array with only non-number values
 // When passed to the sum function
 // Then it should return the least surprising value given how it behaves for all other inputs
+test("given an array containing only non-number values, returns the the least surprising value given how it behaves for all other inputs", () => {
+  expect(sum(["genie", null, "carpet"])).toBe(0);
+});
