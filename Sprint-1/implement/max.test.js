@@ -72,6 +72,14 @@ test("given an array with one number, returns that number", () => {
 // Given an array with non-number values
 // When passed to the max function
 // Then it should return the max and ignore non-numeric values
+[
+  { input: [-123, "hi", 0.34, 84, "adios"], expected: 84 },
+  { input: [-1, "banana", -3, 0.4, "kiwi"], expected: 0.4 },
+].forEach(({ input, expected }) =>
+  it(`given an array with non-number values, returns the largest and ignore non-numeric values [${input}]`, () => {
+    expect(findMax(input)).toBe(expected);
+  })
+);
 
 // Given an array with only non-number values
 // When passed to the max function

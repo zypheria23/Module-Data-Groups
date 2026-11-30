@@ -5,7 +5,7 @@ function findMax(elements) {
   let largest = -Infinity; // -Infinity will allow initializing a variable with the lowest possible number value in JS, including negative and decimal numbers
 
   for (let i = 0; i < elements.length; i++) {
-    if (Number.isFinite(elements[i])); // retain only valid and finite numbers
+    if (Number.isFinite(elements[i])) // retain only valid and finite numbers
     {
       largest = Math.max(largest, elements[i]); //should return the largest number from the elements array
     }
