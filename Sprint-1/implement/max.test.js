@@ -30,9 +30,20 @@ test("given an array with one number, returns that number", () => {
 // Given an array with both positive and negative numbers
 // When passed to the max function
 // Then it should return the largest number overall
-test("given an array with both positive and negative numbers, returns the largest", () => {
-  expect(findMax([-123, 19, 84, 10])).toBe(84);
-});
+
+// test("given an array with both positive and negative numbers, returns the largest", () => {
+//   expect(findMax([-123, 19, 84, 10])).toBe(84);
+// });
+
+// tried to use similar test code from median.test.js
+[
+  { input: [-123, 19, 84, 10], expected: 84 },
+  { input: [-1, 2, -3, 4, -5], expected: 4 },
+].forEach(({ input, expected }) =>
+  it(`given an array with both positive and negative numbers, returns the largest for [${input}]`, () => {
+    expect(findMax(input)).toBe(expected);
+  })
+);
 
 // Given an array with just negative numbers
 // When passed to the max function
