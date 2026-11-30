@@ -3,9 +3,16 @@ function findMax(elements) {
     return -Infinity; // checks if the input is an array
   }
 
-  const numList = elements.filter(Number.isFinite); // retain only valid and finite numbers
+  let largest = -Infinity; // -Infinity will allow initializing a variable with the lowest possible number value in JS, including negative and decimal numbers
 
-  return Math.max(...numList); //should return the largest number or -Infinity if empty
+  for (let i = 0; i < elements.length; i++) {
+    if (Number.isFinite(elements[i])); // retain only valid and finite numbers
+    {
+      return (largest = Math.max(largest, elements[i])); //should return the largest number from the elements array
+    }
+  }
+
+  return largest;
 }
 
 module.exports = findMax;
