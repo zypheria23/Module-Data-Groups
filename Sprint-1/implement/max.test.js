@@ -60,6 +60,14 @@ test("given an array with one number, returns that number", () => {
 // Given an array with decimal numbers
 // When passed to the max function
 // Then it should return the largest decimal number
+[
+  { input: [12.3, 19.01, 8.34, 1.05], expected: 19.01 },
+  { input: [5.3, 138.4, 17.11], expected: 138.4 },
+].forEach(({ input, expected }) =>
+  it(`given an array with decimal numbers, returns the largest decimal number [${input}]`, () => {
+    expect(findMax(input)).toBe(expected);
+  })
+);
 
 // Given an array with non-number values
 // When passed to the max function
