@@ -84,3 +84,15 @@ test("given an array with one number, returns that number", () => {
 // Given an array with only non-number values
 // When passed to the max function
 // Then it should return the least surprising value given how it behaves for all other inputs
+// [
+//   { input: ["0la", "hi", "adios"], expected: 84 },
+//   { input: ["banana", "3x", "kiwi"], expected: 0.4 },
+// ].forEach(({ input, expected }) =>
+//   it(`given an array with only non-number values, returns -Infinity [${input}]`, () => {
+//     expect(findMax(input)).toBe(expected);
+//   })
+// );
+
+test("given an array with only non-number values, returns -Infinity", () => {
+  expect(findMax(["a", "adios"])).toBe(-Infinity);
+});
