@@ -48,6 +48,14 @@ test("given an array with one number, returns that number", () => {
 // Given an array with just negative numbers
 // When passed to the max function
 // Then it should return the closest one to zero
+[
+  { input: [-123, -19, -84, -10], expected: -10 },
+  { input: [-1, -2, -3, -4, -5], expected: -1 },
+].forEach(({ input, expected }) =>
+  it(`given an array with just negative numbers, returns the closest one to zero for [${input}]`, () => {
+    expect(findMax(input)).toBe(expected);
+  })
+);
 
 // Given an array with decimal numbers
 // When passed to the max function
