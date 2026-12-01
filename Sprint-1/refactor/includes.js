@@ -1,8 +1,8 @@
 // Refactor the implementation of includes to use a for...of loop
 
 function includes(list, target) {
-  for (let index = 0; index < list.length; index++) {
-    const element = list[index];
+  //  for (let index = 0; index < list.length; index++) {
+  for (const element of list) {
     if (element === target) {
       return true;
     }
@@ -11,3 +11,5 @@ function includes(list, target) {
 }
 
 module.exports = includes;
+
+//A: changed to for...of loop then ran npm test -still passed the 5 test case scenarios
